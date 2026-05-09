@@ -1,0 +1,76 @@
+<div class="chess-container">
+  <div class="game-header">
+    <h2>Шахматы</h2>
+    <div class="game-info">
+      <div class="current-player">
+        <span class="player-label">Ход:</span>
+        <span class="player-name" [class.white-turn]="gameService.currentPlayer() === 'white'">
+          {{ getCurrentPlayerName() }}
+        </span>
+      </div>
+      <button class="reset-btn" (click)="resetGame()">
+        Новая игра
+      </button>
+    </div>
+  </div>
+  
+  <div class="chess-board">
+    <!-- Буквы колонок (A-H) -->
+    <div class="col-letters">
+      <div class="col-letter"></div>
+      @for (letter of colLetters; track letter) {
+        <div class="col-letter">{{ letter }}</div>
+      }
+      <div class="col-letter"></div>
+    </div>
+    <!-- Шахматная доска 8x8 -->
+    @for (row of rows; track row) {
+      <div class="board-row">
+        <!-- Номер ряда (1-8) -->
+        <div class="row-number">{{ 8 - row }}</div>
+        
+        <!-- Клетки ряда -->
+        @for (col of cols; track col) {
+          <div 
+            class="cell" 
+            [class.cell-white]="(row + col) % 2 === 0"
+            [class.cell-black]="(row + col) % 2 !== 0"
+            [class.cell-selected]="shouldHighlight(row, col) && getHighlightClass(row, col) === 'cell-selected'"
+            [class.cell-valid-move]="shouldHighlight(row, col) && getHighlightClass(row, col) === 'cell-valid-move'"
+            (click)="onCellClick(row, col)">
+            
+            <!-- Фигура в клетке -->
+            @if (gameService.getPieceAt(row, col)) {
+              <div class="piece" [class]="getPieceColorClass(gameService.getPieceAt(row, col))">
+                {{ getPieceSymbol(gameService.getPieceAt(row, col)) }}
+              </div>
+            }
+          </div>
+        }
+        
+        <div class="row-number">{{ 8 - row }}</div>
+      </div>
+    }
+    
+    <!-- Буквы колонок (A-H) -->
+    <div class="col-letters">
+      <div class="col-letter"></div>
+      @for (letter of colLetters; track letter) {
+        <div class="col-letter">{{ letter }}</div>
+      }
+      <div class="col-letter"></div>
+    </div>
+  </div>
+  
+  <div class="game-footer">
+    <div class="rules-summary">
+      <p>Правила:</p>
+      <ul>
+        <li>Нажмите на фигуру, чтобы выбрать</li>
+        <li>Зеленые клетки - возможные ходы</li>
+        <li>Нельзя пойти на свою фигуру</li>
+        <li>Белые ходят первыми</li>
+      </ul>
+    </div>
+  </div>
+</div>
